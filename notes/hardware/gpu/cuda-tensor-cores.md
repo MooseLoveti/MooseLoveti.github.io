@@ -1,6 +1,7 @@
 ---
 title: CUDA コアと Tensor コアの違いと、CUDA コア数の目安
 date: 2026-10-29
+updated: 2026-12-09
 category: Hardware
 topic: GPU
 tags: [hardware, gpu, nvidia, cuda]
@@ -30,3 +31,22 @@ NVIDIA の GPU には、役割の違う 2 種類の演算器が載っている�
 
 - コア 1 個あたりの性能は世代（アーキテクチャ）で変わるので、CUDA コア数を比べられるのは基本的に同じ世代の中だけ。
 - AI 用途では、CUDA コア数よりも VRAM の容量やメモリ帯域が効くことが多い。
+
+## 追記（2026-12-09）
+
+### CUDA と CUDA コアは別物
+
+- CUDA コア: GPU の中にある物理的な汎用の演算器（ハードウェア）。
+- CUDA: NVIDIA の GPU で AI の計算などを動かすためのソフトウェアの基盤（ドライバー、ツールキット、cuBLAS・cuDNN などのライブラリ）。PyTorch などのフレームワークは CUDA を通して GPU を使う。CUDA コアだけでなく Tensor コアも CUDA 経由で使われる。
+
+CUDA は NVIDIA の GPU 専用なので、AI のライブラリの多くが NVIDIA の GPU を前提にしている。
+
+```
+# GPU とドライバーが対応している CUDA のバージョンを確認
+$ nvidia-smi
+
+# PyTorch から GPU が使えるか確認
+$ python -c "import torch; print(torch.cuda.is_available(), torch.version.cuda)"
+```
+
+`nvidia-smi` に出る CUDA のバージョンは「ドライバーが対応している上限」。PyTorch などに同梱されている CUDA のバージョンがこれ以下なら動く。
